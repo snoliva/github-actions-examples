@@ -1,0 +1,16 @@
+name: First workflow
+on: workflow_dispatch # Trigger the workflow manually from the Actions tab
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print greetings
+        run: echo "Hello World!"
+      - name: Print goodbye
+        run: echo "Goodbye World!"
+      - name: Print multiline shell commands
+        run: |
+          echo "This is a multiline command."
+          echo "It can run multiple lines of code."
+          echo "Each line will be executed in sequence."
+      

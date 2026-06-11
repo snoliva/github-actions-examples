@@ -1,0 +1,46 @@
+name: Python CI/CD Pipeline
+
+# Trigger the pipeline on any push or pull request to the main branch
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step 1: Download the repository code onto the runner
+    - name: Check out repository code
+      uses: actions/checkout@v4
+
+    # Step 2: Initialize the Python environment
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    # Step 3: Install the application dependencies
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    # Step 4: Linting (CI - Check code style errors)
+    - name: Lint with flake8
+      run: |
+        # Stop the build if there are Python syntax errors or undefined names
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+    # Step 5: Testing (CI - Run the test suite)
+    - name: Run tests with pytest
+      run: |
+        pytest test_app.py
+
+    # Step 6: CD Simulation (Continuous Delivery script)
+    - name: Mock Deployment Step
+      run: |
+        echo "All checks passed successfully!"
+        echo "Deploying application to production server..."
